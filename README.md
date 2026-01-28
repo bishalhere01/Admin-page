@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Admin Dashboard Assessment
 
-## Getting Started
+A modern, responsive, and efficient admin dashboard built with Next.js, Material UI (MUI), and Zustand.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Authentication**: Secure login using NextAuth.js connected to DummyJSON API.
+- **User Management**:
+  - Responsive table list with pagination.
+  - Search functionality.
+  - Detailed single user profile view.
+- **Product Catalog**:
+  - Grid layout with category filtering.
+  - Search functionality.
+  - Detailed product view with image gallery/carousel.
+- **State Management**: Optimized with Zustand (persisted auth state).
+- **Responsive UI**: Fully accessible on mobile and desktop using MUI components.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 15+ (App Router)
+- **UI Library**: Material UI (MUI)
+- **State Management**: Zustand
+- **Auth**: NextAuth.js
+- **Icons**: MUI Icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository**:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   git clone <your-repo-link>
+   cd my-app
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Environment Variables**:
+   Create a `.env.local` file in the `my-app` directory:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```env
+   NEXTAUTH_URL=http://localhost:3000
+   NEXTAUTH_SECRET=your_random_secret_here
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Run the development server**:
+
+   ```bash
+   npm run dev
+   ```
+
+5. **Login Credentials**:
+   - **Username**: `emilys`
+   - **Password**: `emilyspass`
+
+## State Management Choice
+
+**Zustand** was chosen for this project for its simplicity and performance. Unlike Redux, it requires minimal boilerplate and avoids deeply nested context providers. It also handles asynchronous API calls natively within the store actions and allows for easy persistence (used here for keeping the user session).
+
+## Caching Strategy
+
+We implemented a client-side caching strategy using Zustand.
+
+- **Persistent Caching**: Authentication tokens and basic user info are stored in `localStorage` via Zustand middleware to maintain state across page refreshes.
+- **In-Memory Caching**: List results are kept in the Zustand store to reduce redundant API calls during rapid navigation between dashboard views.
